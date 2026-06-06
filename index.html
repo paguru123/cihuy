@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRI ❤️ RIZAL</title>
+    <style>
+        /* Mengimpor font romantis dan modern dari Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Latar belakang gradasi malam romantis (Deep Amethyst to Rose) */
+            background: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+        }
+
+        /* Kontainer Utama Glassmorphism */
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 40px 50px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* Wrapper untuk menyatukan SRI, LOVE, RIZAL secara horizontal */
+        .romantic-couple {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Gaya teks untuk nama SRI dan RIZAL */
+        .name {
+            font-family: 'Alex Brush', cursive;
+            font-size: 5.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff758c, #ff7eb3, #fccb90);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(255, 117, 140, 0.3));
+        }
+
+        /* Animasi khusus untuk membedakan nama agar lebih hidup */
+        .sri {
+            animation: floatLeft 4s ease-in-out infinite alternate;
+        }
+
+        .rizal {
+            animation: floatRight 4s ease-in-out infinite alternate;
+        }
+
+        /* Gaya untuk gambar/ikon LOVE di tengah */
+        .heart-center {
+            font-size: 4.5rem;
+            display: inline-block;
+            animation: beat 0.8s infinite alternate ease-in-out;
+            filter: drop-shadow(0 0 20px #ff2a5f);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .heart-center:hover {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        /* Sub-teks romantis di bawah */
+        .sub-text {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #ffffff;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-weight: 400;
+            opacity: 0.7;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Animasi Detak Jantung (Heartbeat) */
+        @keyframes beat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.18); }
+        }
+
+        /* Animasi mengapung lembut */
+        @keyframes floatLeft {
+            0% { transform: translateY(0) rotate(-2deg); }
+            100% { transform: translateY(-8px) rotate(1deg); }
+        }
+
+        @keyframes floatRight {
+            0% { transform: translateY(0) rotate(2deg); }
+            100% { transform: translateY(-8px) rotate(-1deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Partikel hati kecil untuk latar belakang */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 117, 140, 0.4);
+            pointer-events: none;
+            animation: floatUp 7s linear infinite;
+            bottom: -50px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-110vh) translateX(150px) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="romantic-couple">
+            <span class="name sri">Sri</span>
+            <span class="heart-center">❤️</span>
+            <span class="name rizal">Rizal</span>
+        </div>
+        <p class="sub-text">Cinta Sejati Takkan Terpisahkan</p>
+    </div>
+
+    <script>
+        function createBackgroundHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            
+            const heartTypes = ['❤️', '💖', '💝', '✨', '💕'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            // Posisi horizontal acak
+            heart.style.left = Math.random() * 100 + "vw";
+            // Ukuran acak
+            heart.style.fontSize = Math.random() * 15 + 15 + "px";
+            // Kecepatan melayang acak
+            heart.style.animationDuration = Math.random() * 4 + 5 + "s";
+            // Delay acak agar natural
+            heart.style.animationDelay = Math.random() * 2 + "s";
+            
+            document.body.appendChild(heart);
+            
+            // Hapus elemen setelah selesai animasi
+            setTimeout(() => {
+                heart.remove();
+            }, 9000);
+        }
+
+        // Jalankan fungsi membuat hati di background secara berkala
+        setInterval(createBackgroundHeart, 300);
+    </script>
+</body>
+</html>
